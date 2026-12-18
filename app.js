@@ -42,50 +42,6 @@ function tukarSkrin(idSkrin) {
   document.getElementById(idSkrin).classList.add("active");
 }
 
-// Toast Message
-function paparToast(mesej) {
-  const toast = document.getElementById("toast");
-  toast.textContent = mesej;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2500);
-}
-
-// Alert Dialog (Modal)
-function paparDialog(tajuk, mesej, tunjukBatal, bilaOk) {
-  document.getElementById("modal-title").textContent = tajuk;
-  document.getElementById("modal-message").textContent = mesej;
-
-  const btnBatal = document.getElementById("modal-cancel");
-  const btnOk = document.getElementById("modal-ok");
-  const overlay = document.getElementById("modal-overlay");
-
-  btnBatal.style.display = tunjukBatal ? "block" : "none";
-  overlay.classList.add("show");
-
-  btnBatal.onclick = () => overlay.classList.remove("show");
-  btnOk.onclick = () => {
-    overlay.classList.remove("show");
-    if (bilaOk) bilaOk();
-  };
-}
-
-// Pangkalan data tempatan (users & scores guna localStorage)
-function ambilUsers() {
-  return JSON.parse(localStorage.getItem("je_users") || "[]");
-}
-
-function simpanUser(username, password) {
-  const users = ambilUsers();
-  users.push({ user_id: users.length + 1, username, password });
-  localStorage.setItem("je_users", JSON.stringify(users));
-}
-
-function simpanMarkah(username, score, total) {
-  const scores = JSON.parse(localStorage.getItem("je_scores") || "[]");
-  scores.push({ score_id: scores.length + 1, username, score, total_question: total });
-  localStorage.setItem("je_scores", JSON.stringify(scores));
-}
-
 // SKRIN 2: Daftar Akaun
 function daftarAkaun() {
   const username = document.getElementById("reg-username").value.trim();
@@ -101,8 +57,7 @@ function daftarAkaun() {
     return;
   }
 
-  const wujud = ambilUsers().some(u => u.username === username);
-  if (wujud) {
+  if (semakUsernameWujud(username)) {
     paparToast("Nama pengguna sudah wujud!");
     return;
   }
@@ -125,33 +80,15 @@ function logMasuk() {
     return;
   }
 
-  const sah = ambilUsers().find(u => u.username === username && u.password === password);
-  if (sah) {
-    penggunaSemasa = username;
-    document.getElementById("welcome-text").textContent = "Hai, " + username + "! 👋";
+  if (sahkanLogin(username, password)) {
+    localStorage.setItem("je_current_user", username);
     paparToast("Login berjaya!");
-    tukarSkrin("screen-menu");
+    setTimeout(() => {
+      window.location.href = "menu.html";
+    }, 500);
   } else {
     paparToast("Username atau password salah!");
   }
-}
-
-// SKRIN 3: Menu Utama
-function caraBermain() {
-  paparDialog(
-    "Cara Bermain",
-    "Teka nama destinasi menarik di Malaysia berdasarkan gambar dan petunjuk yang dipaparkan. Kumpul markah tertinggi!",
-    false,
-    null
-  );
-}
-
-function sahkanLogKeluar() {
-  paparDialog("Log Keluar", "Anda pasti mahu log keluar?", true, () => {
-    penggunaSemasa = "";
-    document.getElementById("login-password").value = "";
-    tukarSkrin("screen-login");
-  });
 }
 
 // SKRIN 4: Teka Destinasi
@@ -216,4 +153,11 @@ function paparKeputusan() {
 // Daftar Service Worker untuk ciri PWA
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+// Semak jika datang dari menu.html untuk mula permainan
+const params = new URLSearchParams(window.location.search);
+if (params.get("page") === "quiz") {
+  penggunaSemasa = localStorage.getItem("je_current_user") || "";
+  mulaPermainan();
 }

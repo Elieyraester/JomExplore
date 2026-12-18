@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e88e5">
+  <title>Menu Utama – JomExplore Malaysia</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- SKRIN 3: MENU UTAMA -->
+    <section id="screen-menu" class="screen active">
+      <div class="logo-box">
+        <img src="images/logo_jomexplore.png" alt="Logo JomExplore Malaysia" class="logo-img-small">
+        <h3 id="welcome-text">Hai, Pengguna! 👋</h3>
+      </div>
+
+      <img src="images/background_sunset_kl.png" alt="Pemandangan Malaysia" class="menu-img">
+
+      <button class="btn-primary" onclick="mulaPermainan()">🎮 MULA PERMAINAN</button>
+      <button class="btn-secondary" onclick="caraBermain()">ℹ️ CARA BERMAIN</button>
+      <button class="btn-secondary" onclick="sahkanLogKeluar()">🚪 LOG KELUAR</button>
+    </section>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ALERT DIALOG (MODAL) -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="modal-title">Pengesahan</h3>
+      <p id="modal-message">Anda pasti?</p>
+      <div class="modal-buttons">
+        <button id="modal-cancel" class="btn-secondary">Batal</button>
+        <button id="modal-ok" class="btn-primary">Ya</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="ui.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>

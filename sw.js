@@ -1,7 +1,11 @@
-const CACHE_NAME = "jomexplore-v2";
+const CACHE_NAME = "jomexplore-v5";
 const FILES = [
   "index.html",
+  "menu.html",
   "style.css",
+  "db.js",
+  "ui.js",
+  "menu.js",
   "app.js",
   "manifest.json",
   "images/a_famosa.png",
