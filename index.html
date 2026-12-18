@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e88e5">
+  <title>JomExplore Malaysia – Teka Destinasi</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- SKRIN 1: LOGIN PAGE -->
+    <section id="screen-login" class="screen active">
+      <div class="logo-box">
+        <img src="images/logo_jomexplore.png" alt="Logo JomExplore Malaysia" class="logo-img">
+        <img src="images/tagline.png" alt="Kenali Malaysia, Sambil Bermain!" class="tagline-img">
+      </div>
+
+      <input type="text" id="login-username" placeholder="👤 Nama Pengguna">
+      <input type="password" id="login-password" placeholder="🔒 Kata Laluan">
+
+      <button class="btn-primary" onclick="logMasuk()">LOG MASUK</button>
+      <p class="link-text">
+        Belum ada akaun? <a href="#" onclick="tukarSkrin('screen-register')">DAFTAR</a>
+      </p>
+    </section>
+
+    <!-- SKRIN 2: DAFTAR AKAUN -->
+    <section id="screen-register" class="screen">
+      <h2>DAFTAR AKAUN</h2>
+      <input type="text" id="reg-username" placeholder="👤 Nama Pengguna">
+      <input type="password" id="reg-password" placeholder="🔒 Kata Laluan (min 4 aksara)">
+      <input type="password" id="reg-confirm" placeholder="🔒 Sahkan Kata Laluan">
+
+      <button class="btn-primary" onclick="daftarAkaun()">DAFTAR</button>
+      <button class="btn-secondary" onclick="tukarSkrin('screen-login')">KEMBALI</button>
+    </section>
+
+    <!-- SKRIN 3: MENU UTAMA -->
+    <section id="screen-menu" class="screen">
+      <div class="logo-box">
+        <img src="images/logo_jomexplore.png" alt="Logo JomExplore Malaysia" class="logo-img-small">
+        <h3 id="welcome-text">Hai, Pengguna! 👋</h3>
+      </div>
+
+      <img src="images/background_sunset_kl.png" alt="Pemandangan Malaysia" class="menu-img">
+
+      <button class="btn-primary" onclick="mulaPermainan()">🎮 MULA PERMAINAN</button>
+      <button class="btn-secondary" onclick="caraBermain()">ℹ️ CARA BERMAIN</button>
+      <button class="btn-secondary" onclick="sahkanLogKeluar()">🚪 LOG KELUAR</button>
+    </section>
+
+    <!-- SKRIN 4: TEKA DESTINASI -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <span>TEKA DESTINASI</span>
+        <span id="question-counter" class="badge">1/5</span>
+      </div>
+
+      <div id="quiz-image" class="quiz-img-box"></div>
+      <p class="question-text">Apakah nama destinasi ini?</p>
+
+      <div id="options-container" class="options-box"></div>
+
+      <button class="btn-primary" onclick="semakJawapan()">SETERUSNYA</button>
+    </section>
+
+    <!-- SKRIN 5: KEPUTUSAN -->
+    <section id="screen-result" class="screen">
+      <h2>TAHNIAH! 🎉</h2>
+      <img src="images/trofi_keputusan.png" alt="Trofi Keputusan" class="trophy-img">
+      <h3>KEPUTUSAN ANDA</h3>
+
+      <div class="score-card">
+        <p>Markah Anda</p>
+        <div id="final-score" class="big-score">0 / 5</div>
+        <p id="score-detail">Jawapan Betul: 0 | Jawapan Salah: 0</p>
+      </div>
+
+      <button class="btn-primary" onclick="mulaPermainan()">MAIN SEMULA</button>
+      <button class="btn-secondary" onclick="tukarSkrin('screen-menu')">KEMBALI KE MENU</button>
+    </section>
+
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ALERT DIALOG (MODAL) -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="modal-title">Pengesahan</h3>
+      <p id="modal-message">Anda pasti?</p>
+      <div class="modal-buttons">
+        <button id="modal-cancel" class="btn-secondary">Batal</button>
+        <button id="modal-ok" class="btn-primary">Ya</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
